@@ -33,6 +33,9 @@
 
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* the floor for small text: mono labels, chips, paths and dates */
+  --fs-label: 12px;
 }
 
 *,
@@ -354,9 +357,9 @@ section[id] { scroll-margin-top: 100px; }
   align-items: center;
   gap: 9px;
   color: var(--label);
-  font-size: 10.5px;
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .12em;
 }
 
 .kicker::before {
@@ -398,9 +401,9 @@ section[id] { scroll-margin-top: 100px; }
   align-items: center;
   margin-top: 32px;
   color: var(--ink-3);
-  font-size: 10.5px;
+  font-size: var(--fs-label);
   font-weight: 500;
-  letter-spacing: .1em;
+  letter-spacing: .06em;
 }
 
 .hero__meta span {
@@ -559,8 +562,8 @@ section[id] { scroll-margin-top: 100px; }
   gap: 10px;
   color: var(--ink-3);
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .18em;
+  font-size: var(--fs-label);
+  letter-spacing: .12em;
   text-transform: uppercase;
   text-decoration: none;
   transition: opacity .3s ease, visibility .3s ease;
@@ -594,9 +597,9 @@ body.is-scrolled .scrollcue {
   align-items: center;
   gap: 10px;
   color: var(--label);
-  font-size: 10.5px;
+  font-size: var(--fs-label);
   font-weight: 700;
-  letter-spacing: .18em;
+  letter-spacing: .12em;
 }
 
 .label::before {
@@ -658,8 +661,8 @@ body.is-scrolled .scrollcue {
 
 .workcard__num {
   color: var(--path);
-  font-size: 10.5px;
-  letter-spacing: .14em;
+  font-size: var(--fs-label);
+  letter-spacing: .1em;
 }
 
 .workcard__icon {
@@ -715,14 +718,15 @@ body.is-scrolled .scrollcue {
 }
 
 .stack li {
-  padding: 5px 8px;
+  padding: 4px 8px;
   border: 1px solid var(--line);
   border-radius: 4px;
   background: rgba(255, 255, 255, .7);
   color: #3c556b;
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .06em;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: .03em;
   text-transform: uppercase;
 }
 
@@ -747,18 +751,19 @@ body.is-scrolled .scrollcue {
   border-bottom: 1px solid var(--line-soft);
   background: #eef5fb;
   color: var(--ink-3);
-  font-size: 10px;
-  letter-spacing: .12em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
 }
 
 .sheet__title { flex: 1; text-align: center; }
 
 .sheet__version {
-  padding: 3px 7px;
+  padding: 2px 7px;
   border: 1px solid rgba(0, 167, 196, .35);
   border-radius: 4px;
   color: #0a6b7c;
-  letter-spacing: .1em;
+  line-height: 1.5;
+  letter-spacing: .06em;
 }
 
 .sheet__body {
@@ -798,8 +803,8 @@ body.is-scrolled .scrollcue {
 .sheet__role {
   margin-top: 4px;
   color: var(--label);
-  font-size: 10px;
-  letter-spacing: .12em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
 }
 
 .sheet__place {
@@ -833,12 +838,12 @@ body.is-scrolled .scrollcue {
 }
 
 .specs dt {
-  width: 84px;
+  width: 96px;
   flex: none;
-  padding-top: 2px;
+  padding-top: 1px;
   color: var(--ink-3);
-  font-size: 10px;
-  letter-spacing: .1em;
+  font-size: var(--fs-label);
+  letter-spacing: .06em;
 }
 
 .specs dd {
@@ -891,6 +896,24 @@ body.is-scrolled .scrollcue {
   padding: 22px 24px;
 }
 
+/* the homepage's featured cards: the still on the left, the words on the right,
+   so the ↗ mark in the corner stays over text */
+.projectcard--wide:has(.projectcard__shot) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: 28px;
+}
+
+.projectcard--wide:has(.projectcard__shot) > :not(.projectcard__mark, .projectcard__shot) { grid-column: 2; }
+
+.projectcard--wide .projectcard__shot {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: center;
+  margin: 0;
+}
+
 .projectcard__shot {
   width: 100%;
   height: auto;
@@ -927,8 +950,8 @@ body.is-scrolled .scrollcue {
   padding-right: 36px;
   color: var(--path);
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .08em;
+  font-size: var(--fs-label);
+  letter-spacing: .02em;
 }
 
 .projectcard h3 {
@@ -977,8 +1000,8 @@ body.is-scrolled .scrollcue {
   gap: 4px 14px;
   margin: 0 0 6px;
   color: var(--ink);
-  font-size: 10.5px;
-  letter-spacing: .12em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
 }
 
 .recent__head span { color: var(--ink-3); }
@@ -998,10 +1021,10 @@ body.is-scrolled .scrollcue {
 
 .recent__when {
   flex: none;
-  width: 82px;
+  width: 92px;
   color: var(--ink-3);
-  font-size: 10px;
-  letter-spacing: .08em;
+  font-size: var(--fs-label);
+  letter-spacing: .04em;
 }
 
 .recent__list a {
@@ -1060,8 +1083,8 @@ body.is-scrolled .scrollcue {
   margin-top: 26px;
   color: var(--ink-3);
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .06em;
+  font-size: 13px;
+  letter-spacing: .02em;
 }
 
 /* ---------- 404 ---------- */
@@ -1080,8 +1103,8 @@ body.is-scrolled .scrollcue {
   padding-bottom: 2px;
   border-bottom: 1px solid rgba(10, 111, 194, .25);
   color: var(--path);
-  font-size: 10.5px;
-  letter-spacing: .1em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
   text-decoration: none;
 }
 
@@ -1132,7 +1155,7 @@ body.is-scrolled .scrollcue {
   padding-top: 14px;
   border-top: 1px solid var(--line-soft);
   color: var(--ink-3);
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: .01em;
 }
 
@@ -1146,8 +1169,8 @@ body.is-scrolled .scrollcue {
   gap: 7px;
   margin-bottom: 22px;
   color: var(--path);
-  font-size: 10.5px;
-  letter-spacing: .1em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
   text-decoration: none;
 }
 
@@ -1206,9 +1229,9 @@ body.is-scrolled .scrollcue {
   border-radius: 4px;
   background: transparent;
   color: #3b566f;
-  font-size: 10.5px;
+  font-size: var(--fs-label);
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
   cursor: pointer;
 }
 
@@ -1240,8 +1263,8 @@ body.is-scrolled .scrollcue {
   border-bottom: 1px solid var(--line-soft);
   background: #eef5fb;
   color: var(--ink-3);
-  font-size: 10px;
-  letter-spacing: .12em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
 }
 
 .world-frame__title { flex: 1; text-align: center; }
@@ -1288,8 +1311,8 @@ body.is-scrolled .scrollcue {
   border-top: 1px solid var(--line-soft);
   background: #eef5fb;
   color: var(--ink-2);
-  font-size: 9.5px;
-  letter-spacing: .12em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
 }
 
 .world-list { display: none; }
@@ -1314,8 +1337,8 @@ body.is-scrolled .scrollcue {
 
 .world-group__tag {
   color: var(--path);
-  font-size: 9.5px;
-  letter-spacing: .14em;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
 }
 
 .world-items {
@@ -1360,8 +1383,8 @@ body.is-scrolled .scrollcue {
   margin-left: auto;
   color: var(--path);
   font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: .03em;
+  font-size: var(--fs-label);
+  letter-spacing: .02em;
   white-space: nowrap;
 }
 
@@ -1374,7 +1397,7 @@ body.is-scrolled .scrollcue {
 .world-item__live {
   margin-top: 2px;
   color: var(--teal);
-  font-size: 9.5px;
+  font-size: var(--fs-label);
   letter-spacing: .02em;
 }
 
@@ -1693,6 +1716,8 @@ body.is-scrolled .scrollcue {
   .projects { padding: 18px 0 58px; }
   .projectcard { padding: 18px; }
   .projectcard--wide { padding: 20px 18px; }
+  .projectcard--wide:has(.projectcard__shot) { display: flex; }
+  .projectcard--wide .projectcard__shot { margin: 14px 0 12px; }
   .projectcard--wide h3 { font-size: 19px; }
   .projectcard__copy,
   .projectcard--wide .projectcard__copy { font-size: 13px; }

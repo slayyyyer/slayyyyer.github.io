@@ -105,6 +105,7 @@ top still closes the arcade.
 | Project cards — the full collection | `projects/index.html` |
 | Project card styling | `.projectcard` in `assets/site.css` |
 | Colours, type, layout, the scene light | `assets/site.css` (`:root` holds the palette; `.scene__base` is the light) |
+| Smallest text size — mono labels, chips, paths, dates | `--fs-label` in `:root` of `assets/site.css` (12px) |
 | Parallax speeds | `data-speed` / `data-mouse` attributes in `index.html` |
 | Parallax and scroll-cue behaviour | `assets/site.js` |
 | World map, buildings and captions | `world/index.html` |
@@ -150,7 +151,8 @@ means adding its card to `projects/index.html` and a row here — and to `index.
 should be one of the three featured cards. The cards run in thematic runs — systems and tooling, then play, then Charlotte, then motocross — and because they flow
 two-up, each pair is usually a theme too: the two exact games, then two browser-only pieces, then the
 city's weather face beside its record diff, then motocross news beside its archive tool. The
-homepage's three `projectcard--wide` cards are its featured trio; the collection page uses the
+homepage's three `projectcard--wide` cards are its featured trio, each with its still from
+`projects/shots/` on the left (stacked under the title on phones); the collection page uses the
 class for none of its cards, so all twenty stay `two-up` in ten pairs.
 
 The homepage's header and footer `Projects` links go to `projects/`; its own `#projects` anchor is
