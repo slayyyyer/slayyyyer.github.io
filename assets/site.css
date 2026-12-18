@@ -593,18 +593,25 @@ section[id],
   padding: 18px 20px;
 }
 
-.row__shot {
+/* the still shows the top-left quarter of its page at half size, so the
+   page's own heading is readable instead of a whole page in miniature */
+
+.row__still {
   display: block;
   grid-column: 1;
   grid-row: 1 / span 3;
-  width: 100%;
-  height: auto;
+  overflow: hidden;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: 0 0;
   border: 1px solid var(--line-soft);
   border-radius: var(--r-sm);
   background: #fff;
+}
+
+.row__shot {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: auto;
 }
 
 .row--featured .row__path { grid-column: 2; grid-row: 1; margin-top: 4px; }
@@ -1457,6 +1464,20 @@ section[id],
   .about { padding: 56px 0 80px; }
   .about__text { grid-template-columns: 1fr; gap: 24px; }
 
+  /* too narrow for a tag column: the tags drop under the one-liner */
+  .row { grid-template-columns: 9.5rem minmax(0, 1fr) 1rem; }
+  .row__mark { grid-column: 3; grid-row: 1; }
+
+  .row .stack {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: flex-start;
+    max-width: none;
+    margin-top: 6px;
+  }
+
+  .row--featured .stack { grid-row: 3; }
+
   .contact { padding: 24px 0 88px; }
 }
 
@@ -1503,12 +1524,12 @@ section[id],
     padding: 14px 16px;
   }
 
-  .row__shot,
   .row--featured .row__path,
   .row--featured .row__body,
+  .row .stack,
   .row--featured .stack { grid-column: 1; grid-row: auto; }
 
-  .row__shot { margin-bottom: 6px; }
+  .row__still { grid-column: 1; grid-row: 1; margin-bottom: 6px; }
   .row__mark { display: none; }
 
   .row .stack,

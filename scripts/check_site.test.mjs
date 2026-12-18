@@ -90,6 +90,28 @@ test("every row is one named link", () => {
   }
 });
 
+test("featured rows are named by the project before the still", () => {
+  for (const row of rows(home()).filter((r) => r.featured)) {
+    const name = row.inner.indexOf('class="row__name"');
+    const img = row.inner.indexOf("<img");
+    assert.ok(name >= 0 && img > name, `${row.href}: .row__name comes before the still`);
+  }
+});
+
+test("details links have distinct names", () => {
+  const labels = [...home().matchAll(/<a class="index__details"[^>]*>/g)].map((m) => (/aria-label="([^"]+)"/.exec(m[0]) ?? [])[1]);
+  assert.equal(labels.length, 5);
+  assert.ok(labels.every(Boolean), "every Details link has an aria-label");
+  assert.equal(new Set(labels).size, 5, "labels are distinct");
+  for (const label of labels) assert.match(label, /details/i, `"${label}" keeps the visible word`);
+});
+
+test("projects intro links to the projects page", () => {
+  const head = /<section class="index[\s\S]*?<\/div>\s*<\/div>|<p class="sectionhead__sub">[\s\S]*?<\/p>/.exec(byId(home(), "projects") ?? "");
+  assert.ok(head, "projects sectionhead exists");
+  assert.match(head[0], /<a href="projects\/">/);
+});
+
 test("group details link into the projects page", () => {
   for (const [key, slug] of Object.entries(DETAILS)) {
     const group = byId(home(), `group-${key}`);

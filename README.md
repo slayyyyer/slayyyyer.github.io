@@ -59,8 +59,9 @@ Notes:
 - An intro, then `#projects`: five groups in the World map's district order (Systems, Language,
   Games, Data, Motocross), each a heading row (`.index__head`, with a `Details →` link to that
   group's first card on `/projects/`) and a list of `a.row` links — path, name, one-line hook, tags.
-- The first three Systems rows are `row--featured` and show their still from `projects/shots/`,
-  cropped to the top-left with `object-fit: cover`.
+- The first three Systems rows are `row--featured` and show their still from `projects/shots/`:
+  the top-left quarter of the page at half size, inside an `overflow: hidden` `.row__still` box.
+  The still comes after the row's name in the markup, so screen readers announce the project first.
 - Under the index, the World map card and the last-code-push panel sit side by side; `#about`
   closes the page. There is no parallax and no entrance animation, so everything renders with
   JavaScript off.
