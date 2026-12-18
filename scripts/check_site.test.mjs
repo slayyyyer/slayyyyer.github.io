@@ -163,6 +163,16 @@ test("no hidden-until-js rule touches new blocks", () => {
   assert.deepEqual(offenders, []);
 });
 
+test("404 keeps its styles", () => {
+  const css = read("assets/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const page = read("404.html");
+  // Classes on <html> and <body> are page hooks, not styles.
+  const tags = [...page.matchAll(/<(?!html\b|body\b)\w+\b[^>]*\sclass="([^"]*)"/g)];
+  const classes = new Set(tags.flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
+  const unstyled = [...classes].filter((c) => !new RegExp(`\\.${c}(?![\\w-])`).test(css));
+  assert.deepEqual(unstyled, []);
+});
+
 test("one sans plus mono", () => {
   const css = read("assets/site.css");
   assert.ok(!css.includes("--display"), "no --display stack");
