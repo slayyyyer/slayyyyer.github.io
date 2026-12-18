@@ -149,6 +149,20 @@ test("nav is the same on every page", () => {
   }
 });
 
+test("no hidden-until-js rule touches new blocks", () => {
+  const css = read("assets/site.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  const offenders = [];
+  for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!/opacity:\s*0(?![.\d])|visibility:\s*hidden/.test(body)) continue;
+    for (const selector of selectors.split(",").map((s) => s.trim())) {
+      if (!/\.(intro|index|row|aside|about)\b/.test(selector)) continue;
+      if (/\.row__mark$/.test(selector)) continue;
+      offenders.push(selector);
+    }
+  }
+  assert.deepEqual(offenders, []);
+});
+
 test("one sans plus mono", () => {
   const css = read("assets/site.css");
   assert.ok(!css.includes("--display"), "no --display stack");
