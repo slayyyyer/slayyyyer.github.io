@@ -93,7 +93,8 @@ a { color: var(--deep); }
   border-radius: var(--r-sm);
 }
 
-section[id] { scroll-margin-top: 100px; }
+section[id],
+.projectcard[id] { scroll-margin-top: 100px; }
 
 .shell {
   width: min(1080px, calc(100% - 48px));
@@ -1738,7 +1739,7 @@ body.is-scrolled .scrollcue {
 @media (max-width: 520px) {
   .nav a { padding: 8px 5px; font-size: 12px; }
 
-  .nav a.nav__sm-hide { display: none; }
+
   .brand span:last-child { font-size: 12px; }
 
   .hero__meta {
