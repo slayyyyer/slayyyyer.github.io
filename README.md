@@ -1,9 +1,9 @@
 # slayyyyer.github.io
 
-A static personal site: the homepage, a `/projects/` collection page and an illustrated
-`/world/` map, all one bright “Aqua” desktop — a single light source, one glass material, two
-radii and a little pointer parallax. Plain HTML, CSS and a small vanilla script — no dependencies
-and no build step. Raster art is limited to the
+A static personal site for fellow engineers: a homepage that indexes all twenty projects, a
+`/projects/` page with a screenshot and the full story for each, and an illustrated `/world/` map —
+one light source, one surface, two radii, one sans plus mono. Plain HTML, CSS and a small vanilla
+script — no dependencies and no build step. Raster art is limited to the
 share card `og.png` (1200×630), twenty 960×600 WebP stills under `projects/shots/`, and the favicon,
 touch icon and web-manifest icons in the root.
 
@@ -54,17 +54,23 @@ Notes:
   `og:image` stay absolute.
 - No `.nojekyll` is needed: there are no underscore-prefixed folders here.
 
-## How the parallax works
+## The homepage
 
-- Elements with `data-speed` get a CSS custom property `--par` from `assets/site.js`,
-  calculated as `scrollY × speed`, and their CSS transform consumes it. Only the three hero
-  panes use it now (with small negative speeds, so they separate as you scroll) — the old
-  aurora, orb, bokeh and ring layers are gone, replaced by one fixed gradient and a single
-  caustic sweep.
-- Elements with `data-mouse` also get `--mx` / `--my` from the pointer position in the hero.
-- Everything is transform-only and updated in `requestAnimationFrame`, so scrolling stays
-  off the layout path.
-- `prefers-reduced-motion: reduce` disables the script and the entrance animations.
+- An intro, then `#projects`: five groups in the World map's district order (Systems, Language,
+  Games, Data, Motocross), each a heading row (`.index__head`, with a `Details →` link to that
+  group's first card on `/projects/`) and a list of `a.row` links — path, name, one-line hook, tags.
+- The first three Systems rows are `row--featured` and show their still from `projects/shots/`:
+  the top-left quarter of the page at half size, inside an `overflow: hidden` `.row__still` box.
+  The still comes after the row's name in the markup, so screen readers announce the project first.
+- Under the index, the World map card and the last-code-push panel sit side by side; `#about`
+  closes the page. There is no parallax and no entrance animation, so everything renders with
+  JavaScript off.
+- `assets/site.js` still has its `data-speed` / `data-mouse` parallax code, but no page uses it
+  now; it also toggles `is-scrolled` on the body.
+- Run `node --test scripts/check_site.test.mjs` after editing the homepage, the nav or the
+  stylesheet. It checks the twenty rows and their order, the featured stills, the last-push
+  markers, the shared nav, the `/projects/` anchors and the 404 page's styles (Node 18+, no
+  packages).
 - The `/projects/` page's back link (`assets/site.js`) steps back through history when the
   visitor arrived from the homepage, so the browser restores the section and scroll position they
   left from; its `href` still points at the homepage for a cold arrival, a new tab or a
@@ -101,26 +107,26 @@ top still closes the arcade.
 | What | Where |
 | --- | --- |
 | Copy, sections, links, email | `index.html` |
-| Project cards — the three featured on the homepage | `index.html`, `#projects` section |
+| Homepage project rows — name, one-liner, tags, featured stills | `index.html`, `#projects` (`a.row`) |
+| Homepage row styling | `.intro`, `.index*`, `.row*`, `.aside*` and `.about*` in `assets/site.css` |
 | Project cards — the full collection | `projects/index.html` |
 | Project card styling | `.projectcard` in `assets/site.css` |
 | Colours, type, layout, the scene light | `assets/site.css` (`:root` holds the palette; `.scene__base` is the light) |
 | Smallest text size — mono labels, chips, paths, dates | `--fs-label` in `:root` of `assets/site.css` (12px) |
-| Parallax speeds | `data-speed` / `data-mouse` attributes in `index.html` |
-| Parallax and scroll-cue behaviour | `assets/site.js` |
+| Header state and the projects page's back link | `assets/site.js` |
 | World map, buildings and captions | `world/index.html` |
 | World view toggle, local-time sky and live details | `world/world.js` |
 | World page styling | `.world-*` and the map classes at the end of `assets/site.css` |
-| Last-code-push dates | typed into `index.html`, `#projects`; the heading records the day they were checked |
+| Last-code-push dates | written into `index.html` (beside the World card) by `scripts/last_push.py`, daily via `.github/workflows/last-push.yml`; keep the six-space `<!-- lastpush:end -->` line exactly as it is |
 | Share card | `og.png` (1200×630, referenced from the `og:image` / `twitter:image` tags) |
 
-The contact address appears in the About spec sheet and the contact section. Search for
+The contact address appears in the homepage's About panel and the 404 page. Search for
 `jbakerdev199@gmail.com` to change it everywhere.
 
 ## Subprojects
 
 The sibling project sites on this domain, in the order they appear on `projects/index.html` (the
-homepage's `#projects` section shows the first three):
+homepage's `#projects` section lists all twenty, grouped by World district):
 
 | Card | URL |
 | --- | --- |
@@ -147,13 +153,13 @@ homepage's `#projects` section shows the first three):
 
 Each is a separate repository. All but whyx are published at `https://slayyyyer.github.io/<repo>/`;
 whyx (`slayyyyer/whyx`) is a Docker image on Render, and its card and map building link there. Adding a project
-means adding its card to `projects/index.html` and a row here — and to `index.html` as well if it
-should be one of the three featured cards. The cards run in thematic runs — systems and tooling, then play, then Charlotte, then motocross — and because they flow
+means adding its card (with an `id`) to `projects/index.html`, a row to the matching group in
+`index.html`, its building on `/world/`, a row here, and the slug to `ORDER` in
+`scripts/check_site.test.mjs`. The cards run in thematic runs — systems and tooling, then play, then Charlotte, then motocross — and because they flow
 two-up, each pair is usually a theme too: the two exact games, then two browser-only pieces, then the
-city's weather face beside its record diff, then motocross news beside its archive tool. The
-homepage's three `projectcard--wide` cards are its featured trio, each with its still from
-`projects/shots/` on the left (stacked under the title on phones); the collection page uses the
-class for none of its cards, so all twenty stay `two-up` in ten pairs.
+city's weather face beside its record diff, then motocross news beside its archive tool. All twenty
+stay `two-up` in ten pairs, and each card's `id` is its slug so the homepage's `Details →` links can
+land on it.
 
-The homepage's header and footer `Projects` links go to `projects/`; its own `#projects` anchor is
-kept so existing links still land on the three featured cards.
+Every page's header and footer nav is the same four links: Projects (the homepage's `#projects`),
+World, About (the homepage's `#about`) and GitHub.

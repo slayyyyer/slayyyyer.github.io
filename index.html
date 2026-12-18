@@ -52,7 +52,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#expertise">Skip to expertise</a>
+<a class="skip-link" href="#projects">Skip to projects</a>
 
 <div class="scene" aria-hidden="true">
   <div class="scene__base"></div>
@@ -66,11 +66,10 @@
         <span>Justin Baker</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a class="nav__sm-hide" href="#expertise">Expertise</a>
-        <a href="#about">About</a>
-        <a href="projects/">Projects</a>
+        <a href="#projects">Projects</a>
         <a href="world/">World</a>
-        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/slayyyyer" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </div>
@@ -78,260 +77,248 @@
 
 <main id="top">
 
-  <section class="hero shell">
-    <div class="hero__copy">
-      <p class="kicker">Principal engineer · Charlotte, NC</p>
-      <h1>Big systems.<br><span>Small details.</span></h1>
-      <p class="lede">I design and ship software end to end — the architecture, the backend
-        underneath it, and the operations that keep it honest.</p>
-      <div class="hero__actions">
-        <a class="btn btn--blue" href="#expertise">What I do</a>
-        <a class="btn btn--glass" href="#about">The spec sheet</a>
+  <section class="intro shell">
+    <p class="kicker">Justin Baker · Charlotte, NC</p>
+    <h1>I build things end to end — mostly to see if I can.</h1>
+    <p class="intro__lede">Principal engineer by day: backend platforms on Java, Postgres and
+      Google Cloud. Below are twenty projects from after hours: compilers, languages, solvers,
+      datasets and a few games.</p>
+    <p class="intro__facts"><span>20 projects</span><span>5 themes</span><span>Java</span><span>Postgres</span><span>Google Cloud</span></p>
+  </section>
+
+  <section class="index shell" id="projects">
+    <div class="sectionhead">
+      <div>
+        <p class="label">01 / Projects</p>
+        <h2>Projects</h2>
       </div>
-      <p class="hero__meta">
-        <span>15+ years</span>
-        <span>Java / Spring</span>
-        <span>PostgreSQL</span>
-        <span>Google Cloud</span>
-      </p>
+      <p class="sectionhead__sub">Grouped the way the World map draws them. Screenshots and the
+        full story for each are on the <a href="projects/">projects page</a>.</p>
     </div>
 
-    <div class="layers" aria-hidden="true">
-      <div class="layer layer--back" data-speed="-0.05" data-mouse="10">
-        <div class="layer__bar">
-          <span class="layer__file">system.map</span>
-          <span class="layer__dot"></span>
+    <div class="index__panel">
+      <div class="index__group" id="group-systems">
+        <div class="index__head">
+          <h3>Systems</h3>
+          <span class="index__district">Foundry coast</span>
+          <span class="index__count">3 projects</span>
+          <a class="index__details" href="projects/#jerlang" aria-label="Systems details">Details <span aria-hidden="true">→</span></a>
         </div>
-        <div class="layer__body">
-          <p class="layer__kicker">Layer 01 · Foundation</p>
-          <h2 class="layer__title">Architecture</h2>
-          <p class="layer__copy">Boundaries · schemas · migrations</p>
-          <svg class="layer__art" viewBox="0 0 240 40">
-            <g fill="none" stroke="rgba(47,127,196,.42)" stroke-width="1.1">
-              <path d="M18 20h56M120 20h56M74 20V9h46M74 20v11h46"/>
-            </g>
-            <g fill="#2f7fc4">
-              <circle cx="18" cy="20" r="3"/>
-              <circle cx="74" cy="9" r="2.2"/>
-              <circle cx="74" cy="31" r="2.2"/>
-              <circle cx="120" cy="20" r="3"/>
-              <circle cx="176" cy="20" r="3" fill="#4aa3d8"/>
-            </g>
-            <g fill="none" stroke="rgba(47,127,196,.28)" stroke-width="1">
-              <rect x="198" y="12" width="26" height="16" rx="3"/>
-            </g>
-          </svg>
-        </div>
+        <ul class="index__list">
+          <li>
+            <a class="row row--featured" href="/jerlang/">
+              <span class="row__path">/jerlang/</span>
+              <span class="row__body"><span class="row__name">JErlang</span> <span class="row__hook">Erlang compiled to BEAM and run on the JVM; OTP’s own gen_server runs unmodified.</span></span>
+              <span class="row__still"><img class="row__shot" src="projects/shots/jerlang.webp" width="960" height="600" alt="The JErlang documentation site, with its guide sidebar and the Maven dependency io.github.slayyyyer:jerlang:3.0.0." loading="lazy"></span>
+              <ul class="stack"><li>Java 21</li><li>BEAM</li><li>OTP 29</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row--featured" href="/orders-service/">
+              <span class="row__path">/orders-service/</span>
+              <span class="row__body"><span class="row__name">Orders Service</span> <span class="row__hook">One orders domain across three repos: six zero-downtime Postgres migrations, measured against a busy writer.</span></span>
+              <span class="row__still"><img class="row__shot" src="projects/shots/orders-service.webp" width="960" height="600" alt="The orders-service page: a “Recorded, not live” note above three summary cards." loading="lazy"></span>
+              <ul class="stack"><li>Spring Boot 4</li><li>Postgres 16</li><li>Terraform</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row--featured" href="/buffy/">
+              <span class="row__path">/buffy/</span>
+              <span class="row__body"><span class="row__name">Buffy</span> <span class="row__hook">Your coding agent’s activity as an always-on-top desk companion; Windows, macOS and Linux, no telemetry.</span></span>
+              <span class="row__still"><img class="row__shot" src="projects/shots/buffy.webp" width="960" height="600" alt="The Buffy download page, with a plush cloud mascot in a lavender panel." loading="lazy"></span>
+              <ul class="stack"><li>Desktop app</li><li>CLI</li><li>Local daemon</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
       </div>
-
-      <div class="layer layer--mid" data-speed="-0.09" data-mouse="16">
-        <div class="layer__bar">
-          <span class="layer__file">service.java</span>
-          <span class="layer__dot"></span>
+      <div class="index__group" id="group-language">
+        <div class="index__head">
+          <h3>Language</h3>
+          <span class="index__district">Scriptorium</span>
+          <span class="index__count">5 projects</span>
+          <a class="index__details" href="projects/#morphex" aria-label="Language details">Details <span aria-hidden="true">→</span></a>
         </div>
-        <div class="layer__body">
-          <p class="layer__kicker">Layer 02 · Engine</p>
-          <h2 class="layer__title">Platform</h2>
-          <p class="layer__copy">Services · data · APIs</p>
-          <svg class="layer__art" viewBox="0 0 240 40">
-            <g fill="none" stroke="rgba(47,127,196,.42)" stroke-width="1.1">
-              <path d="M60 20h20M136 20h22"/>
-            </g>
-            <g fill="#f4faff" stroke="#2f7fc4" stroke-width="1.1">
-              <rect x="14" y="9" width="46" height="22" rx="4"/>
-              <rect x="80" y="6" width="56" height="28" rx="5"/>
-            </g>
-            <g fill="none" stroke="#4aa3d8" stroke-width="1.1">
-              <path d="M22 16.5h18M22 23h12"/>
-            </g>
-            <g fill="#8fc7ef">
-              <rect x="92" y="13" width="32" height="3" rx="1.5"/>
-              <rect x="92" y="21" width="22" height="3" rx="1.5"/>
-            </g>
-            <g fill="none" stroke="#2f7fc4" stroke-width="1.1">
-              <ellipse cx="196" cy="12" rx="17" ry="5" fill="#8fc7ef" fill-opacity=".55"/>
-              <path d="M179 12v16c0 2.7 7.6 5 17 5s17-2.3 17-5V12"/>
-            </g>
-            <g fill="none" stroke="rgba(47,127,196,.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M156 16l4 4-4 4"/>
-            </g>
-          </svg>
-        </div>
+        <ul class="index__list">
+          <li>
+            <a class="row" href="/morphex/">
+              <span class="row__path">/morphex/</span>
+              <span class="row__body"><span class="row__name">Morphex</span> <span class="row__hook">English plurals, exact on 36,241 words where the stock library lands at 96.5%.</span></span>
+              <ul class="stack"><li>Java 17</li><li>147k lexicon</li><li>JMH</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/transcend/">
+              <span class="row__path">/transcend/</span>
+              <span class="row__body"><span class="row__name">Transcend</span> <span class="row__hook">An English↔French translator trained from scratch; 26.44 BLEU and it runs on-device.</span></span>
+              <ul class="stack"><li>800M tokens</li><li>Java runtime</li><li>Windows app</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/why-lang/">
+              <span class="row__path">/why-lang/</span>
+              <span class="row__body"><span class="row__name">Why</span> <span class="row__hook">A JVM page language: drop a <code>.why</code> file in a folder, hit its URL, it runs.</span></span>
+              <ul class="stack"><li>Java 21 · JVM</li><li>Single jar</li><li>SQLite built in</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="https://whyx-sxzp.onrender.com/">
+              <span class="row__path">on render</span>
+              <span class="row__body"><span class="row__name">whyx</span> <span class="row__hook">An X clone where every URL is one <code>.why</code> file: sessions, PBKDF2 and SQLite.</span></span>
+              <ul class="stack"><li>Why pages</li><li>SQLite</li><li>Docker on Render</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/j/">
+              <span class="row__path">/j/</span>
+              <span class="row__body"><span class="row__name">j.ts</span> <span class="row__hook">A J interpreter in TypeScript, with exact rationals, rank and trains, running in the browser.</span></span>
+              <ul class="stack"><li>TypeScript</li><li>J subset</li><li>No runtime deps</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
       </div>
-
-      <div class="layer layer--front" data-speed="-0.14" data-mouse="22">
-        <div class="layer__bar">
-          <span class="lights lights--sm">
-            <i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i>
-          </span>
-          <span class="layer__file">status.log</span>
-          <span class="layer__dot layer__dot--live"></span>
+      <div class="index__group" id="group-games">
+        <div class="index__head">
+          <h3>Games</h3>
+          <span class="index__district">Arcade quarter</span>
+          <span class="index__count">5 projects</span>
+          <a class="index__details" href="projects/#yahtzee" aria-label="Games details">Details <span aria-hidden="true">→</span></a>
         </div>
-        <div class="layer__body">
-          <p class="layer__kicker">Layer 03 · Uptime</p>
-          <h2 class="layer__title">Operations</h2>
-          <p class="layer__copy">GCP · Kubernetes · security</p>
-          <svg class="layer__art" viewBox="0 0 240 40">
-            <path d="M12 24h38l9-14 12 28 11-22 9 8h60" fill="none" stroke="#2aa77a" stroke-width="1.4" stroke-linejoin="round"/>
-            <path d="M12 24h38l9-14 12 28 11-22 9 8h60" fill="none" stroke="rgba(42,167,122,.16)" stroke-width="5" stroke-linejoin="round"/>
-            <circle cx="192" cy="24" r="2.6" fill="#2aa77a"/>
-          </svg>
+        <ul class="index__list">
+          <li>
+            <a class="row" href="/yahtzee/">
+              <span class="row__path">/yahtzee/</span>
+              <span class="row__body"><span class="row__name">Yahtzee</span> <span class="row__hook">A CPU opponent that solves every roll with exact probabilities.</span></span>
+              <ul class="stack"><li>Game</li><li>Exact EV</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/blackjack/">
+              <span class="row__path">/blackjack/</span>
+              <span class="row__body"><span class="row__name">Blackjack Lab</span> <span class="row__hook">A strategy chart that re-derives itself whenever a rule changes.</span></span>
+              <ul class="stack"><li>Solver</li><li>Simulation</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/word-chomp/">
+              <span class="row__path">/word-chomp/</span>
+              <span class="row__body"><span class="row__name">Word Chomp!</span> <span class="row__hook">Unscramble the rack and clear every word before 2:20 runs out.</span></span>
+              <ul class="stack"><li>Word game</li><li>3–7 letters</li><li>2:20 rounds</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/boggle/">
+              <span class="row__path">/boggle/</span>
+              <span class="row__body"><span class="row__name">Boggle Lab</span> <span class="row__hook">Every word, every path and the board’s exact maximum score.</span></span>
+              <ul class="stack"><li>Game</li><li>Exact solver</li><li>Vanilla JS</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/tadc/">
+              <span class="row__path">/tadc/</span>
+              <span class="row__body"><span class="row__name">The Amazing Digital Circus</span> <span class="row__hook">Thirty-three acts in a fan-made, unofficial big top, with a cast voiced by a GRU trained in pure Node.</span></span>
+              <ul class="stack"><li>Vanilla JS</li><li>33 acts</li><li>Tiny GRU</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="index__group" id="group-data">
+        <div class="index__head">
+          <h3>Data</h3>
+          <span class="index__district">Observatory hills</span>
+          <span class="index__count">4 projects</span>
+          <a class="index__details" href="projects/#earth-radio" aria-label="Data details">Details <span aria-hidden="true">→</span></a>
         </div>
+        <ul class="index__list">
+          <li>
+            <a class="row" href="/earth-radio/">
+              <span class="row__path">/earth-radio/</span>
+              <span class="row__body"><span class="row__name">Earth Radio</span> <span class="row__hook">One UTC day of USGS earthquakes, played as a 90-second piece.</span></span>
+              <ul class="stack"><li>Browser instrument</li><li>No samples</li><li>USGS feed</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/clt-almanac/">
+              <span class="row__path">/clt-almanac/</span>
+              <span class="row__body"><span class="row__name">Charlotte Almanac</span> <span class="row__hook">A forecast retrained every morning on the station record back to 1939.</span></span>
+              <ul class="stack"><li>Forecast model</li><li>Backtest</li><li>Charlotte</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/murmur/">
+              <span class="row__path">/murmur/</span>
+              <span class="row__body"><span class="row__name">Murmur</span> <span class="row__hook">A small face whose mood follows Charlotte’s weather, air, rivers and quakes.</span></span>
+              <ul class="stack"><li>Public sources</li><li>Animated face</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/what-changed/">
+              <span class="row__path">/what-changed/</span>
+              <span class="row__body"><span class="row__name">What Changed Today</span> <span class="row__hook">A daily field-level diff of Charlotte 311 and the Federal Register.</span></span>
+              <ul class="stack"><li>Daily diff</li><li>Charlotte 311</li><li>Federal Register</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="index__group" id="group-motocross">
+        <div class="index__head">
+          <h3>Motocross</h3>
+          <span class="index__district">Motocross valley</span>
+          <span class="index__count">3 projects</span>
+          <a class="index__details" href="projects/#mx-lab" aria-label="Motocross details">Details <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="index__list">
+          <li>
+            <a class="row" href="/mx-lab/">
+              <span class="row__path">/mx-lab/</span>
+              <span class="row__body"><span class="row__name">MX Lab</span> <span class="row__hook">Seven seasons of pro motocross with byte-identical rebuilds and Elo ratings.</span></span>
+              <ul class="stack"><li>Dataset</li><li>Seven seasons</li><li>Elo ratings</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/motobuzz/">
+              <span class="row__path">/motobuzz/</span>
+              <span class="row__body"><span class="row__name">MotoBuzz</span> <span class="row__hook">What the motocross world is talking about, ranked hourly.</span></span>
+              <ul class="stack"><li>Ranking</li><li>Hourly</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="/saf-explorer/">
+              <span class="row__path">/saf-explorer/</span>
+              <span class="row__body"><span class="row__name">SAF Explorer</span> <span class="row__hook">Unpack and repack MX Simulator <code>.saf</code> archives: a pure-stdlib Python exe.</span></span>
+              <ul class="stack"><li>Python</li><li>.saf format</li><li>Standalone exe</li></ul>
+              <span class="row__mark" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
+  </section>
 
-    <a class="scrollcue" href="#expertise">
-      <span class="scrollcue__line" aria-hidden="true"></span>
-      Scroll
+  <div class="aside shell">
+    <a class="aside__world" href="world/">
+      <p class="label">The World map</p>
+      <p class="aside__copy">The same twenty, drawn as a town: five districts, one building each.</p>
+      <span class="btn btn--glass">Open the map <span aria-hidden="true">→</span></span>
     </a>
-  </section>
-
-  <section class="work shell" id="expertise">
-    <div class="sectionhead">
-      <div>
-        <p class="label">01 / Expertise</p>
-        <h2>Three layers, one system.</h2>
-      </div>
-      <p class="sectionhead__sub">Not a project list — the three layers I spend most of my time
-        in, and the seams between them.</p>
-    </div>
-
-    <div class="workgrid">
-      <article class="workcard">
-        <div class="workcard__top">
-          <span class="workcard__num">01</span>
-          <span class="workcard__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3v4"/><path d="M6.5 10v4a3 3 0 0 0 3 3h3"/></svg>
-          </span>
-        </div>
-        <h3>Architecture</h3>
-        <p>Service boundaries, schemas and migrations built to survive real users, real audits
-          and the people who maintain them next. The diagram is the easy part.</p>
-        <ul class="stack"><li>System design</li><li>Data modeling</li><li>APIs</li></ul>
-      </article>
-
-      <article class="workcard">
-        <div class="workcard__top">
-          <span class="workcard__num">02</span>
-          <span class="workcard__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="6" rx="2"/><rect x="3" y="14.5" width="18" height="6" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg>
-          </span>
-        </div>
-        <h3>Platform</h3>
-        <p>The APIs, services and data behind the glass: GraphQL endpoints, event-driven jobs,
-          ETL and the shared libraries other teams build on. The part nobody sees.</p>
-        <ul class="stack"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
-      </article>
-
-      <article class="workcard">
-        <div class="workcard__top">
-          <span class="workcard__num">03</span>
-          <span class="workcard__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M2 13h4l2.5-6 4 12 3-9 2 3h4.5"/></svg>
-          </span>
-        </div>
-        <h3>Operations</h3>
-        <p>Google Cloud, Kubernetes, CI/CD, observability and security — the layer you only
-          notice when it is missing. Boring in production is the goal.</p>
-        <ul class="stack"><li>GCP</li><li>Kubernetes</li><li>Terraform</li></ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="about shell" id="about">
-    <div class="sectionhead sectionhead--tight">
-      <div>
-        <p class="label">02 / About</p>
-        <h2>A short spec sheet.</h2>
-      </div>
-    </div>
-
-    <div class="sheet">
-      <div class="sheet__bar">
-        <span class="lights">
-          <i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i>
-        </span>
-        <span class="sheet__title">About me</span>
-        <span class="sheet__version">v15.0</span>
-      </div>
-      <div class="sheet__body">
-        <div class="sheet__id">
-          <div class="monogram" aria-hidden="true">JB</div>
-          <h3>Justin Baker</h3>
-          <p class="sheet__role">Principal Engineer</p>
-          <p class="sheet__place">Charlotte, North Carolina</p>
-        </div>
-        <div class="sheet__text">
-          <p>I am a principal engineer with fifteen years of building software for people who need
-            it to work. Most of that time has been spent on public-sector systems — the kind where
-            a migration has to be right the first time and a release has to be boring.</p>
-          <p>I like the whole arc: the whiteboard, the schema, the API, the migration, the
-            pipeline, the pager. And yes, I still care about the details — usually the ones
-            nobody sees.</p>
-          <dl class="specs">
-            <div><dt>Role</dt><dd>Principal Engineer</dd></div>
-            <div><dt>Company</dt><dd>Reason Consulting</dd></div>
-            <div><dt>Experience</dt><dd>15+ years</dd></div>
-            <div><dt>Based</dt><dd>Charlotte, NC</dd></div>
-            <div><dt>Cloud</dt><dd>Google Cloud · Professional Cloud Architect</dd></div>
-            <div><dt>Stack</dt><dd>Java · Spring · React</dd></div>
-            <div><dt>Email</dt><dd><a href="mailto:jbakerdev199@gmail.com">jbakerdev199@gmail.com</a></dd></div>
-            <div><dt>Elsewhere</dt><dd><a href="https://github.com/slayyyyer" target="_blank" rel="noopener">github.com/slayyyyer</a></dd></div>
-          </dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="projects shell" id="projects">
-    <div class="sectionhead">
-      <div>
-        <p class="label">03 / Projects</p>
-        <h2>Selected projects</h2>
-      </div>
-      <p class="sectionhead__sub">Three of the twenty, each on its own subpath of this
-        domain — the rest are on the projects page.</p>
-    </div>
-
-    <div class="projectgrid">
-
-      <a class="projectcard projectcard--wide" href="/jerlang/">
-        <span class="projectcard__mark" aria-hidden="true">↗</span>
-        <p class="projectcard__path">/jerlang/</p>
-        <h3>An Erlang runtime for the JVM</h3>
-        <img class="projectcard__shot" src="projects/shots/jerlang.webp" width="960" height="600" alt="The JErlang documentation site, with its guide sidebar and the Maven dependency io.github.slayyyyer:jerlang:3.0.0." loading="lazy">
-        <p class="projectcard__copy">Compiles Erlang source to BEAM and interprets it on the JVM,
-          so OTP’s own gen_server and supervisor run unmodified — a working prototype, not
-          production software. Built solo: the compiler, interpreter, process model,
-          distribution and Java interop; published on Maven Central.</p>
-        <ul class="stack"><li>Java 21</li><li>BEAM</li><li>OTP 29</li></ul>
-      </a>
-
-      <a class="projectcard projectcard--wide" href="/orders-service/">
-        <span class="projectcard__mark" aria-hidden="true">↗</span>
-        <p class="projectcard__path">/orders-service/</p>
-        <h3>A three-repo reference system</h3>
-        <img class="projectcard__shot" src="projects/shots/orders-service.webp" width="960" height="600" alt="The orders-service page: a “Recorded, not live” note above three summary cards." loading="lazy">
-        <p class="projectcard__copy">One orders domain, built solo across three repositories: an
-          API with REST and GraphQL over Postgres 16, six zero-downtime migrations measured
-          against a busy writer, and a GCP reference platform with Terraform verified against a
-          mock provider, never applied. Recorded from one CI run, not a live demo.</p>
-        <ul class="stack"><li>Spring Boot 4</li><li>Postgres 16</li><li>Terraform</li></ul>
-      </a>
-
-      <a class="projectcard projectcard--wide" href="/buffy/">
-        <span class="projectcard__mark" aria-hidden="true">↗</span>
-        <p class="projectcard__path">/buffy/</p>
-        <h3>A desk companion for your coding agent</h3>
-        <img class="projectcard__shot" src="projects/shots/buffy.webp" width="960" height="600" alt="The Buffy download page, with a plush cloud mascot in a lavender panel." loading="lazy">
-        <p class="projectcard__copy">Shipped for Windows, macOS and Linux: agent activity becomes
-          an always-on-top overlay. No telemetry. Built solo: the overlay, local daemon, CLI,
-          hooks for Claude Code, Gemini CLI, Cursor and Freebuff, and the installers.</p>
-        <ul class="stack"><li>Desktop app</li><li>CLI</li><li>Local daemon</li></ul>
-      </a>
-
-    </div>
-
     <div class="recent">
       <!-- lastpush:start -->
       <p class="recent__head">Last code push <span>checked daily from the GitHub API</span></p>
@@ -364,21 +351,35 @@
       </ul>
       <!-- lastpush:end -->
     </div>
-    <p class="projects__more">
-      <a class="btn btn--glass" href="projects/">View all projects <span aria-hidden="true">→</span></a>
-    </p>
-  </section>
+  </div>
 
-  <section class="contact shell" id="contact">
-    <p class="label">04 / Contact</p>
-    <h2>Let’s make something solid.</h2>
-    <p class="contact__copy">If you are building something that has to last, I would like to hear
-      about it. Email is best; GitHub is a good place to see what I am tinkering with.</p>
-    <div class="contact__actions">
-      <a class="btn btn--pink" href="mailto:jbakerdev199@gmail.com">Send a message</a>
-      <a class="btn btn--glass" href="https://github.com/slayyyyer" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  <section class="about shell" id="about">
+    <div class="sectionhead sectionhead--tight">
+      <div>
+        <p class="label">02 / About</p>
+        <h2>About</h2>
+      </div>
     </div>
-    <p class="contact__mail">jbakerdev199@gmail.com</p>
+
+    <div class="about__text">
+      <div class="about__copy">
+        <p>I’m a principal engineer at Reason Consulting with fifteen years of building software for
+          people who need it to work — mostly public-sector systems, where a migration has to be
+          right the first time and a release has to be boring.</p>
+        <p>My day job spans three layers: the architecture, the backend platform underneath it, and
+          the operations that keep it honest. The projects above are where I try ideas that don’t
+          fit in a day job.</p>
+      </div>
+      <dl class="specs">
+        <div><dt>Role</dt><dd>Principal Engineer</dd></div>
+        <div><dt>Company</dt><dd>Reason Consulting</dd></div>
+        <div><dt>Experience</dt><dd>15+ years</dd></div>
+        <div><dt>Cloud</dt><dd>Google Cloud · Professional Cloud Architect</dd></div>
+        <div><dt>Stack</dt><dd>Java · Spring · React</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:jbakerdev199@gmail.com">jbakerdev199@gmail.com</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/slayyyyer" target="_blank" rel="noopener">github.com/slayyyyer</a></dd></div>
+      </dl>
+    </div>
   </section>
 
 </main>
@@ -388,17 +389,15 @@
     <div class="footer__inner">
       <p class="footer__brand">Justin Baker · Charlotte, NC</p>
       <nav class="footer__links" aria-label="Footer">
-        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="world/">World</a>
         <a href="#about">About</a>
-        <a href="projects/">Projects</a>
-        <a href="world/">My world</a>
-        <a href="#contact">Contact</a>
         <a href="https://github.com/slayyyyer" target="_blank" rel="noopener">GitHub</a>
         <a href="#top">Back to top ↑</a>
       </nav>
     </div>
     <div class="footer__fine">
-      <p>© 2026 Justin Baker. Hand-built with plain HTML, CSS and a small parallax script.</p>
+      <p>© 2026 Justin Baker. Hand-built with plain HTML, CSS and a little JavaScript.</p>
     </div>
   </div>
 </footer>
