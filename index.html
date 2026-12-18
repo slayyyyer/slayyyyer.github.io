@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<script>document.documentElement.classList.replace('no-js', 'js');try{if(localStorage.getItem('theme')==='pink')document.documentElement.setAttribute('data-theme','pink')}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,6 +71,7 @@
         <a href="projects/">Projects</a>
         <a href="world/">World</a>
         <a href="#contact">Contact</a>
+        <button class="themeswitch" type="button" aria-pressed="false" aria-label="Pink glitter" title="Pink glitter" hidden><span class="themeswitch__knob" aria-hidden="true"></span></button>
       </nav>
     </div>
   </div>

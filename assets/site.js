@@ -66,6 +66,30 @@
   window.addEventListener("resize", onScroll);
   applyScroll();
 
+  /* Blue or pink glitter. The head script applies a saved choice before first paint;
+     this shows the switch (it does nothing without JS) and keeps the choice. */
+  var themeSwitch = document.querySelector(".themeswitch");
+  var root = document.documentElement;
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function setTheme(pink, save) {
+    if (pink) root.setAttribute("data-theme", "pink");
+    else root.removeAttribute("data-theme");
+    themeSwitch.setAttribute("aria-pressed", pink ? "true" : "false");
+    if (themeColor) themeColor.setAttribute("content", pink ? "#fbd3e4" : "#dbeaf7");
+    if (save) {
+      try { localStorage.setItem("theme", pink ? "pink" : "blue"); } catch (error) { /* private mode */ }
+    }
+  }
+
+  if (themeSwitch) {
+    setTheme(root.getAttribute("data-theme") === "pink", false);
+    themeSwitch.hidden = false;
+    themeSwitch.addEventListener("click", function () {
+      setTheme(root.getAttribute("data-theme") !== "pink", true);
+    });
+  }
+
   /* Leave the projects page the way the visitor arrived: if they came from this site,
      step back through history so the browser restores their homepage section and scroll.
      The link's own href stays as the fallback for a cold arrival or a modified click. */
