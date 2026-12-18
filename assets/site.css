@@ -1841,7 +1841,7 @@ body.is-scrolled .scrollcue {
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: .2; }
+  0%, 100% { opacity: .06; }
   50% { opacity: 1; }
 }
 
@@ -2135,4 +2135,20 @@ html[data-theme="pink"] .footer { background: rgba(255, 240, 247, .45); }
 
 @media (prefers-reduced-motion: reduce) {
   .themeswitch__knob { transition: none; }
+}
+
+/* ---------- sparkles: four-point stars that flash one at a time, over the glitter.
+   Each star animates inside the tile (assets/sparkle-{blue,pink}.svg). ---------- */
+
+.scene__sparkle {
+  position: absolute;
+  inset: 0;
+  background: url("sparkle-blue.svg");
+  will-change: transform;
+}
+
+html[data-theme="pink"] .scene__sparkle { background-image: url("sparkle-pink.svg"); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__sparkle { display: none; }
 }
