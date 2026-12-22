@@ -105,7 +105,7 @@ top still closes the arcade.
 | Project cards — the full collection | `projects/index.html` |
 | Project card styling | `.wcard` in `assets/site.css` (`--big` and `--sm` are the sizes) |
 | Hero windows | `.layers` in `index.html`; the load-test figures are copied by hand from `/orders-service/data/k6-summary.json` |
-| Buffy in the hero | `assets/buffy.webp` (440×560, transparent) — replace the file to change her |
+| Buttercup in the hero | `assets/buttercup.webp` (420×600, transparent) — replace the file to change her |
 | Colours, type, layout, the scene light | `assets/site.css` (`:root` holds the palette; `.scene__base` is the light) |
 | Smallest text size — mono labels, chips, paths, dates | `--fs-label` in `:root` of `assets/site.css` (12px) |
 | Parallax speeds | `data-speed` / `data-mouse` attributes in `index.html` |
@@ -127,7 +127,7 @@ The sibling project sites on this domain (the homepage's `#projects` section sho
 | --- | --- |
 | JErlang | <https://slayyyyer.github.io/jerlang/> |
 | Three-repo reference system | <https://slayyyyer.github.io/orders-service/> · <https://slayyyyer.github.io/migration-lab/> · <https://slayyyyer.github.io/gcp-reference-platform/> |
-| Buffy | <https://slayyyyer.github.io/buffy/> |
+| Buttercup | <https://slayyyyer.github.io/buttercup/> |
 | Morphex (english-inflector) | <https://slayyyyer.github.io/morphex/> |
 | Transcend | <https://slayyyyer.github.io/transcend/> |
 | Yahtzee | <https://slayyyyer.github.io/yahtzee/> |

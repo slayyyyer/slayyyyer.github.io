@@ -462,7 +462,7 @@ section[id] { scroll-margin-top: 100px; }
 
 .layer--code { --rot: -1.2deg; top: 0; right: 0; width: 400px; z-index: 1; }
 .layer--load { --rot: 1deg; top: 250px; left: 0; width: 330px; z-index: 2; }
-.layer--buffy { --rot: -1.4deg; top: 238px; right: 0; width: 214px; z-index: 3; }
+.layer--buttercup { --rot: -1.4deg; top: 238px; right: 0; width: 214px; z-index: 3; }
 
 .layer__bar {
   display: flex;
@@ -1727,7 +1727,7 @@ body.is-scrolled .scrollcue {
   .layers { max-width: none; height: 510px; }
   .layer--code { width: 97%; }
   .layer--load { top: 236px; width: 56%; }
-  .layer--buffy { top: 268px; width: 47%; }
+  .layer--buttercup { top: 268px; width: 47%; }
   .layer__code { padding: 12px; font-size: 11.5px; }
   .layer__cap { padding: 8px 11px; font-size: 12px; }
   .layer__stats { grid-template-columns: 1fr; gap: 9px; padding: 12px 14px; }

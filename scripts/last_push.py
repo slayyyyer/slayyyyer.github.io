@@ -39,7 +39,7 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 PROJECTS = [
     ("jerlang", "/jerlang/", "JErlang", "an Erlang-to-JVM compiler, built solo"),
     ("orders-service", "/orders-service/", "Orders Service", "orders held consistent through six schema changes"),
-    ("buffy", "/buffy/", "Buffy", "a desk companion for long coding sessions"),
+    ("buttercup", "/buttercup/", "Buttercup", "a little painter who shows what your coding agent is doing"),
     ("morphex", "/morphex/", "Morphex", "an API that says why a form was chosen"),
     ("transcend", "/transcend/", "Transcend", "English↔French translation trained from scratch"),
     ("yahtzee", "/yahtzee/", "Yahtzee", "exact Yahtzee odds, enumerated"),
