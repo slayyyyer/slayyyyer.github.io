@@ -90,6 +90,26 @@
     });
   }
 
+  /* Filter the projects page by group. The buttons stay hidden without JS, so every card shows. */
+  var filters = document.querySelector(".filters");
+
+  if (filters) {
+    var filterButtons = Array.prototype.slice.call(filters.querySelectorAll("button"));
+    var groups = Array.prototype.slice.call(document.querySelectorAll(".group"));
+
+    filters.hidden = false;
+    filters.addEventListener("click", function (event) {
+      var chosen = event.target.closest("button");
+      if (!chosen) return;
+      var name = chosen.getAttribute("data-filter");
+
+      filterButtons.forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button === chosen));
+      });
+      groups.forEach(function (group) { group.hidden = name !== "" && group.id !== name; });
+    });
+  }
+
   /* Leave the projects page the way the visitor arrived: if they came from this site,
      step back through history so the browser restores their homepage section and scroll.
      The link's own href stays as the fallback for a cold arrival or a modified click. */

@@ -52,7 +52,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#expertise">Skip to expertise</a>
+<a class="skip-link" href="#projects">Skip to projects</a>
 
 <div class="scene" aria-hidden="true">
   <div class="scene__base"></div>
@@ -67,10 +67,9 @@
         <span>Justin Baker</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a class="nav__sm-hide" href="#expertise">Expertise</a>
-        <a href="#about">About</a>
         <a href="projects/">Projects</a>
         <a href="world/">World</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <button class="themeswitch" type="button" aria-pressed="false" aria-label="Pink glitter" title="Pink glitter" hidden><span class="themeswitch__knob" aria-hidden="true"></span></button>
       </nav>
@@ -87,8 +86,8 @@
       <p class="lede">I design and ship software end to end — the architecture, the backend
         underneath it, and the operations that keep it honest.</p>
       <div class="hero__actions">
-        <a class="btn btn--blue" href="#expertise">What I do</a>
-        <a class="btn btn--glass" href="#about">The spec sheet</a>
+        <a class="btn btn--blue" href="#projects">See projects</a>
+        <a class="btn btn--glass" href="#about">About me</a>
       </div>
       <p class="hero__meta">
         <span>15+ years</span>
@@ -98,104 +97,131 @@
       </p>
     </div>
 
-    <div class="layers" aria-hidden="true">
-      <div class="layer layer--back" data-speed="-0.05" data-mouse="10">
-        <div class="layer__bar">
-          <span class="layer__file">system.map</span>
-          <span class="layer__dot"></span>
-        </div>
-        <div class="layer__body">
-          <p class="layer__kicker">Layer 01 · Foundation</p>
-          <h2 class="layer__title">Architecture</h2>
-          <p class="layer__copy">Boundaries · schemas · migrations</p>
-          <svg class="layer__art" viewBox="0 0 240 40">
-            <g fill="none" stroke="rgba(47,127,196,.42)" stroke-width="1.1">
-              <path d="M18 20h56M120 20h56M74 20V9h46M74 20v11h46"/>
-            </g>
-            <g fill="#2f7fc4">
-              <circle cx="18" cy="20" r="3"/>
-              <circle cx="74" cy="9" r="2.2"/>
-              <circle cx="74" cy="31" r="2.2"/>
-              <circle cx="120" cy="20" r="3"/>
-              <circle cx="176" cy="20" r="3" fill="#4aa3d8"/>
-            </g>
-            <g fill="none" stroke="rgba(47,127,196,.28)" stroke-width="1">
-              <rect x="198" y="12" width="26" height="16" rx="3"/>
-            </g>
-          </svg>
-        </div>
-      </div>
+    <div class="layers">
+      <a class="layer layer--code" data-speed="-0.04" data-mouse="8" href="/jerlang/" aria-labelledby="pane-code">
+        <div class="layer__bar"><span class="lights" aria-hidden="true"><i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i></span><span class="layer__file">counter.erl</span><span class="layer__go" aria-hidden="true">↗</span></div>
+        <p class="layer__cap layer__cap--top" id="pane-code"><strong>JErlang</strong> · Erlang, running on the JVM</p>
+        <pre class="layer__code"><b>init</b>(Count) -&gt;
+    {<i>ok</i>, Count}.
 
-      <div class="layer layer--mid" data-speed="-0.09" data-mouse="16">
-        <div class="layer__bar">
-          <span class="layer__file">service.java</span>
-          <span class="layer__dot"></span>
-        </div>
-        <div class="layer__body">
-          <p class="layer__kicker">Layer 02 · Engine</p>
-          <h2 class="layer__title">Platform</h2>
-          <p class="layer__copy">Services · data · APIs</p>
-          <svg class="layer__art" viewBox="0 0 240 40">
-            <g fill="none" stroke="rgba(47,127,196,.42)" stroke-width="1.1">
-              <path d="M60 20h20M136 20h22"/>
-            </g>
-            <g fill="#f4faff" stroke="#2f7fc4" stroke-width="1.1">
-              <rect x="14" y="9" width="46" height="22" rx="4"/>
-              <rect x="80" y="6" width="56" height="28" rx="5"/>
-            </g>
-            <g fill="none" stroke="#4aa3d8" stroke-width="1.1">
-              <path d="M22 16.5h18M22 23h12"/>
-            </g>
-            <g fill="#8fc7ef">
-              <rect x="92" y="13" width="32" height="3" rx="1.5"/>
-              <rect x="92" y="21" width="22" height="3" rx="1.5"/>
-            </g>
-            <g fill="none" stroke="#2f7fc4" stroke-width="1.1">
-              <ellipse cx="196" cy="12" rx="17" ry="5" fill="#8fc7ef" fill-opacity=".55"/>
-              <path d="M179 12v16c0 2.7 7.6 5 17 5s17-2.3 17-5V12"/>
-            </g>
-            <g fill="none" stroke="rgba(47,127,196,.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M156 16l4 4-4 4"/>
-            </g>
-          </svg>
-        </div>
-      </div>
+<b>handle_call</b>(<i>value</i>, _From, Count) -&gt;
+    {<i>reply</i>, Count, Count}.
 
-      <div class="layer layer--front" data-speed="-0.14" data-mouse="22">
-        <div class="layer__bar">
-          <span class="lights lights--sm">
-            <i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i>
-          </span>
-          <span class="layer__file">status.log</span>
-          <span class="layer__dot layer__dot--live"></span>
+<b>handle_cast</b>(<i>increment</i>, Count) -&gt;
+    {<i>noreply</i>, Count + 1}.</pre>
+      </a>
+
+      <!-- figures from /orders-service/data/k6-summary.json, copied 21 Dec 2026 -->
+      <a class="layer layer--load" data-speed="-0.07" data-mouse="13" href="/orders-service/" aria-labelledby="pane-load">
+        <div class="layer__bar"><span class="lights" aria-hidden="true"><i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i></span><span class="layer__file">load-test</span><span class="layer__go" aria-hidden="true">↗</span></div>
+        <div class="layer__stats">
+          <p><b>5ms</b> p95 latency</p>
+          <p><b>0.00%</b> failed requests</p>
+          <p><b>104.7</b> requests / s</p>
+          <p><b>4,196</b> total requests</p>
         </div>
-        <div class="layer__body">
-          <p class="layer__kicker">Layer 03 · Uptime</p>
-          <h2 class="layer__title">Operations</h2>
-          <p class="layer__copy">GCP · Kubernetes · security</p>
-          <svg class="layer__art" viewBox="0 0 240 40">
-            <path d="M12 24h38l9-14 12 28 11-22 9 8h60" fill="none" stroke="#2aa77a" stroke-width="1.4" stroke-linejoin="round"/>
-            <path d="M12 24h38l9-14 12 28 11-22 9 8h60" fill="none" stroke="rgba(42,167,122,.16)" stroke-width="5" stroke-linejoin="round"/>
-            <circle cx="192" cy="24" r="2.6" fill="#2aa77a"/>
-          </svg>
-        </div>
-      </div>
+        <p class="layer__cap" id="pane-load"><strong>orders-service</strong> · recorded in CI</p>
+      </a>
+
+      <a class="layer layer--buffy" data-speed="-0.1" data-mouse="18" href="/buffy/" aria-labelledby="pane-buffy">
+        <div class="layer__bar"><span class="lights" aria-hidden="true"><i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i></span><span class="layer__file">buffy</span><span class="layer__go" aria-hidden="true">↗</span></div>
+        <img class="layer__img" src="assets/buffy.webp" width="440" height="560" alt="">
+        <p class="layer__cap" id="pane-buffy"><strong>Buffy</strong> · keeps your coding agent company</p>
+      </a>
     </div>
 
-    <a class="scrollcue" href="#expertise">
+    <a class="scrollcue" href="#projects">
       <span class="scrollcue__line" aria-hidden="true"></span>
       Scroll
     </a>
   </section>
 
+  <section class="projects shell" id="projects">
+    <div class="sectionhead">
+      <div>
+        <p class="label">01 / Projects</p>
+        <h2>Selected projects</h2>
+      </div>
+      <a class="btn btn--glass" href="projects/">View all twenty <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="wgrid">
+      <a class="wcard wcard--big" href="/jerlang/">
+        <div class="wcard__bar"><span class="lights" aria-hidden="true"><i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i></span><span class="wcard__path">/jerlang/</span><span aria-hidden="true">↗</span></div>
+        <div class="wcard__main">
+          <img src="projects/shots/jerlang.webp" width="960" height="600" alt="The JErlang documentation site, with its guide sidebar and the Maven dependency io.github.slayyyyer:jerlang:3.0.0." loading="lazy">
+          <div class="wcard__body">
+            <h3>An Erlang runtime for the JVM</h3>
+            <p>Compiles Erlang to BEAM and runs it on the JVM, with OTP’s own gen_server and supervisor unmodified. A working prototype, published on Maven Central.</p>
+            <ul class="stack"><li>Java 21</li><li>BEAM</li><li>OTP 29</li></ul>
+          </div>
+        </div>
+      </a>
+      <a class="wcard" href="/orders-service/">
+        <div class="wcard__bar"><span class="lights" aria-hidden="true"><i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i></span><span class="wcard__path">/orders-service/</span><span aria-hidden="true">↗</span></div>
+        <div class="wcard__main">
+          <img src="projects/shots/orders-service.webp" width="960" height="600" alt="The orders-service page: a “Recorded, not live” note above three summary cards." loading="lazy">
+          <div class="wcard__body">
+            <h3>A three-repo reference system</h3>
+            <p>An orders API, six zero-downtime migrations and a GCP reference platform. Recorded from a CI run, not a live demo.</p>
+            <ul class="stack"><li>Spring Boot 4</li><li>Postgres 16</li><li>Terraform</li></ul>
+          </div>
+        </div>
+      </a>
+      <a class="wcard" href="/buffy/">
+        <div class="wcard__bar"><span class="lights" aria-hidden="true"><i class="light light--red"></i><i class="light light--amber"></i><i class="light light--green"></i></span><span class="wcard__path">/buffy/</span><span aria-hidden="true">↗</span></div>
+        <div class="wcard__main">
+          <img src="projects/shots/buffy.webp" width="960" height="600" alt="The Buffy download page, with a plush cloud mascot in a lavender panel." loading="lazy">
+          <div class="wcard__body">
+            <h3>A desk companion for your coding agent</h3>
+            <p>Turns agent activity into an always-on-top friend. Windows, macOS and Linux, with no telemetry.</p>
+            <ul class="stack"><li>Desktop app</li><li>CLI</li><li>Local daemon</li></ul>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="recent">
+      <!-- lastpush:start -->
+      <p class="recent__head">Last code push <span>checked daily from the GitHub API</span></p>
+      <ul class="recent__list">
+        <li>
+          <time class="recent__when" datetime="2026-12-21">21 Dec 2026</time>
+          <a href="/yahtzee/">Yahtzee</a>
+          <span class="recent__what">exact Yahtzee odds, enumerated</span>
+        </li>
+        <li>
+          <time class="recent__when" datetime="2026-12-20">20 Dec 2026</time>
+          <a href="/what-changed/">What Changed Today</a>
+          <span class="recent__what">a field-level diff of 311 requests and the Federal Register</span>
+        </li>
+        <li>
+          <time class="recent__when" datetime="2026-12-20">20 Dec 2026</time>
+          <a href="/clt-almanac/">Charlotte Almanac</a>
+          <span class="recent__what">a daily forecast retrained on the 1939 station record</span>
+        </li>
+        <li>
+          <time class="recent__when" datetime="2026-12-19">19 Dec 2026</time>
+          <a href="/murmur/">Murmur</a>
+          <span class="recent__what">a small animated face reading public sources</span>
+        </li>
+        <li>
+          <time class="recent__when" datetime="2026-12-16">16 Dec 2026</time>
+          <a href="/buffy/">Buffy</a>
+          <span class="recent__what">a desk companion for long coding sessions</span>
+        </li>
+      </ul>
+      <!-- lastpush:end -->
+    </div>
+  </section>
+
   <section class="work shell" id="expertise">
     <div class="sectionhead">
       <div>
-        <p class="label">01 / Expertise</p>
+        <p class="label">02 / Expertise</p>
         <h2>Three layers, one system.</h2>
       </div>
-      <p class="sectionhead__sub">Not a project list — the three layers I spend most of my time
-        in, and the seams between them.</p>
+      <p class="sectionhead__sub">Where I spend most of my time, and the seams in between.</p>
     </div>
 
     <div class="workgrid">
@@ -207,8 +233,7 @@
           </span>
         </div>
         <h3>Architecture</h3>
-        <p>Service boundaries, schemas and migrations built to survive real users, real audits
-          and the people who maintain them next. The diagram is the easy part.</p>
+        <p>Boundaries, schemas and migrations built to survive real users and real audits.</p>
         <ul class="stack"><li>System design</li><li>Data modeling</li><li>APIs</li></ul>
       </article>
 
@@ -220,8 +245,7 @@
           </span>
         </div>
         <h3>Platform</h3>
-        <p>The APIs, services and data behind the glass: GraphQL endpoints, event-driven jobs,
-          ETL and the shared libraries other teams build on. The part nobody sees.</p>
+        <p>GraphQL endpoints, event-driven jobs, ETL and the shared libraries other teams build on.</p>
         <ul class="stack"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
       </article>
 
@@ -233,8 +257,7 @@
           </span>
         </div>
         <h3>Operations</h3>
-        <p>Google Cloud, Kubernetes, CI/CD, observability and security — the layer you only
-          notice when it is missing. Boring in production is the goal.</p>
+        <p>CI/CD, observability and security. Boring in production is the goal.</p>
         <ul class="stack"><li>GCP</li><li>Kubernetes</li><li>Terraform</li></ul>
       </article>
     </div>
@@ -243,7 +266,7 @@
   <section class="about shell" id="about">
     <div class="sectionhead sectionhead--tight">
       <div>
-        <p class="label">02 / About</p>
+        <p class="label">03 / About</p>
         <h2>A short spec sheet.</h2>
       </div>
     </div>
@@ -285,92 +308,6 @@
     </div>
   </section>
 
-  <section class="projects shell" id="projects">
-    <div class="sectionhead">
-      <div>
-        <p class="label">03 / Projects</p>
-        <h2>Selected projects</h2>
-      </div>
-      <p class="sectionhead__sub">Three of the twenty, each on its own subpath of this
-        domain — the rest are on the projects page.</p>
-    </div>
-
-    <div class="projectgrid">
-
-      <a class="projectcard projectcard--wide" href="/jerlang/">
-        <span class="projectcard__mark" aria-hidden="true">↗</span>
-        <p class="projectcard__path">/jerlang/</p>
-        <h3>An Erlang runtime for the JVM</h3>
-        <img class="projectcard__shot" src="projects/shots/jerlang.webp" width="960" height="600" alt="The JErlang documentation site, with its guide sidebar and the Maven dependency io.github.slayyyyer:jerlang:3.0.0." loading="lazy">
-        <p class="projectcard__copy">Compiles Erlang source to BEAM and interprets it on the JVM,
-          so OTP’s own gen_server and supervisor run unmodified — a working prototype, not
-          production software. Built solo: the compiler, interpreter, process model,
-          distribution and Java interop; published on Maven Central.</p>
-        <ul class="stack"><li>Java 21</li><li>BEAM</li><li>OTP 29</li></ul>
-      </a>
-
-      <a class="projectcard projectcard--wide" href="/orders-service/">
-        <span class="projectcard__mark" aria-hidden="true">↗</span>
-        <p class="projectcard__path">/orders-service/</p>
-        <h3>A three-repo reference system</h3>
-        <img class="projectcard__shot" src="projects/shots/orders-service.webp" width="960" height="600" alt="The orders-service page: a “Recorded, not live” note above three summary cards." loading="lazy">
-        <p class="projectcard__copy">One orders domain, built solo across three repositories: an
-          API with REST and GraphQL over Postgres 16, six zero-downtime migrations measured
-          against a busy writer, and a GCP reference platform with Terraform verified against a
-          mock provider, never applied. Recorded from one CI run, not a live demo.</p>
-        <ul class="stack"><li>Spring Boot 4</li><li>Postgres 16</li><li>Terraform</li></ul>
-      </a>
-
-      <a class="projectcard projectcard--wide" href="/buffy/">
-        <span class="projectcard__mark" aria-hidden="true">↗</span>
-        <p class="projectcard__path">/buffy/</p>
-        <h3>A desk companion for your coding agent</h3>
-        <img class="projectcard__shot" src="projects/shots/buffy.webp" width="960" height="600" alt="The Buffy download page, with a plush cloud mascot in a lavender panel." loading="lazy">
-        <p class="projectcard__copy">Shipped for Windows, macOS and Linux: agent activity becomes
-          an always-on-top overlay. No telemetry. Built solo: the overlay, local daemon, CLI,
-          hooks for Claude Code, Gemini CLI, Cursor and Freebuff, and the installers.</p>
-        <ul class="stack"><li>Desktop app</li><li>CLI</li><li>Local daemon</li></ul>
-      </a>
-
-    </div>
-
-    <div class="recent">
-      <!-- lastpush:start -->
-      <p class="recent__head">Last code push <span>checked daily from the GitHub API</span></p>
-      <ul class="recent__list">
-        <li>
-          <time class="recent__when" datetime="2026-12-21">21 Dec 2026</time>
-          <a href="/yahtzee/">Yahtzee</a>
-          <span class="recent__what">exact Yahtzee odds, enumerated</span>
-        </li>
-        <li>
-          <time class="recent__when" datetime="2026-12-20">20 Dec 2026</time>
-          <a href="/what-changed/">What Changed Today</a>
-          <span class="recent__what">a field-level diff of 311 requests and the Federal Register</span>
-        </li>
-        <li>
-          <time class="recent__when" datetime="2026-12-20">20 Dec 2026</time>
-          <a href="/clt-almanac/">Charlotte Almanac</a>
-          <span class="recent__what">a daily forecast retrained on the 1939 station record</span>
-        </li>
-        <li>
-          <time class="recent__when" datetime="2026-12-19">19 Dec 2026</time>
-          <a href="/murmur/">Murmur</a>
-          <span class="recent__what">a small animated face reading public sources</span>
-        </li>
-        <li>
-          <time class="recent__when" datetime="2026-12-16">16 Dec 2026</time>
-          <a href="/buffy/">Buffy</a>
-          <span class="recent__what">a desk companion for long coding sessions</span>
-        </li>
-      </ul>
-      <!-- lastpush:end -->
-    </div>
-    <p class="projects__more">
-      <a class="btn btn--glass" href="projects/">View all projects <span aria-hidden="true">→</span></a>
-    </p>
-  </section>
-
   <section class="contact shell" id="contact">
     <p class="label">04 / Contact</p>
     <h2>Let’s make something solid.</h2>
@@ -390,10 +327,10 @@
     <div class="footer__inner">
       <p class="footer__brand">Justin Baker · Charlotte, NC</p>
       <nav class="footer__links" aria-label="Footer">
-        <a href="#expertise">Expertise</a>
-        <a href="#about">About</a>
         <a href="projects/">Projects</a>
         <a href="world/">My world</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <a href="https://github.com/slayyyyer" target="_blank" rel="noopener">GitHub</a>
         <a href="#top">Back to top ↑</a>

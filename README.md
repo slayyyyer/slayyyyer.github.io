@@ -103,7 +103,9 @@ top still closes the arcade.
 | Copy, sections, links, email | `index.html` |
 | Project cards — the three featured on the homepage | `index.html`, `#projects` section |
 | Project cards — the full collection | `projects/index.html` |
-| Project card styling | `.projectcard` in `assets/site.css` |
+| Project card styling | `.wcard` in `assets/site.css` (`--big` and `--sm` are the sizes) |
+| Hero windows | `.layers` in `index.html`; the load-test figures are copied by hand from `/orders-service/data/k6-summary.json` |
+| Buffy in the hero | `assets/buffy.webp` (440×560, transparent) — replace the file to change her |
 | Colours, type, layout, the scene light | `assets/site.css` (`:root` holds the palette; `.scene__base` is the light) |
 | Smallest text size — mono labels, chips, paths, dates | `--fs-label` in `:root` of `assets/site.css` (12px) |
 | Parallax speeds | `data-speed` / `data-mouse` attributes in `index.html` |
@@ -119,8 +121,7 @@ The contact address appears in the About spec sheet and the contact section. Sea
 
 ## Subprojects
 
-The sibling project sites on this domain, in the order they appear on `projects/index.html` (the
-homepage's `#projects` section shows the first three):
+The sibling project sites on this domain (the homepage's `#projects` section shows the first three):
 
 | Card | URL |
 | --- | --- |
@@ -147,13 +148,10 @@ homepage's `#projects` section shows the first three):
 
 Each is a separate repository. All but whyx are published at `https://slayyyyer.github.io/<repo>/`;
 whyx (`slayyyyer/whyx`) is a Docker image on Render, and its card and map building link there. Adding a project
-means adding its card to `projects/index.html` and a row here — and to `index.html` as well if it
-should be one of the three featured cards. The cards run in thematic runs — systems and tooling, then play, then Charlotte, then motocross — and because they flow
-two-up, each pair is usually a theme too: the two exact games, then two browser-only pieces, then the
-city's weather face beside its record diff, then motocross news beside its archive tool. The
-homepage's three `projectcard--wide` cards are its featured trio, each with its still from
-`projects/shots/` on the left (stacked under the title on phones); the collection page uses the
-class for none of its cards, so all twenty stay `two-up` in ten pairs.
+means adding its card to the matching group in `projects/index.html`, raising that group's filter count
+and the "All" count, and adding a row here — and to `index.html` as well if it should be one of the
+three featured cards. The groups match the five districts on the world map. The filter buttons are
+shown by `assets/site.js`; without JavaScript every card is visible.
 
 The homepage's header and footer `Projects` links go to `projects/`; its own `#projects` anchor is
 kept so existing links still land on the three featured cards.
