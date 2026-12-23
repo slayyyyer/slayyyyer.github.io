@@ -4,7 +4,7 @@ A static personal site: the homepage, a `/projects/` collection page and an illu
 `/world/` map, all one bright “Aqua” desktop — a single light source, one glass material, two
 radii and a little pointer parallax. Plain HTML, CSS and a small vanilla script — no dependencies
 and no build step. Raster art is limited to the
-share card `og.png` (1200×630), twenty 960×600 WebP stills under `projects/shots/`, and the favicon,
+share card `og.png` (1200×630), twenty-one 960×600 WebP stills under `projects/shots/`, and the favicon,
 touch icon and web-manifest icons in the root.
 
 ## Preview locally
@@ -73,7 +73,7 @@ Notes:
 ## The world page
 
 `/world/` is one static page with an inline SVG map and a grouped list fallback. The map is
-three bands deep and five districts wide, holding twenty linked buildings: Foundry coast
+three bands deep and five districts wide, holding twenty-one linked buildings: Foundry coast
 (systems) and the Scriptorium terrace (language and text) share the top band, the Arcade quarter
 (games) runs the full width of the middle, and Observatory hills (data) and Motocross valley
 (play) share the bottom. Why’s page works, the whyx message board and the J interpreter’s
@@ -141,6 +141,7 @@ The sibling project sites on this domain (the homepage's `#projects` section sho
 | MX Lab | <https://slayyyyer.github.io/mx-lab/> |
 | MotoBuzz | <https://slayyyyer.github.io/motobuzz/> |
 | SAF Explorer | <https://slayyyyer.github.io/saf-explorer/> |
+| MX Track Builder | <https://slayyyyer.github.io/mx-track-builder/> |
 | The Amazing Digital Circus (tadc) | <https://slayyyyer.github.io/tadc/> |
 | j.ts (J interpreter) | <https://slayyyyer.github.io/j/> |
 | Why (why-lang) | <https://slayyyyer.github.io/why-lang/> |
