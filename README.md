@@ -4,7 +4,7 @@ A static personal site: the homepage, a `/projects/` collection page and an illu
 `/world/` map, all one bright “Aqua” desktop — a single light source, one glass material, two
 radii and a little pointer parallax. Plain HTML, CSS and a small vanilla script — no dependencies
 and no build step. Raster art is limited to the
-share card `og.png` (1200×630), twenty-one 960×600 WebP stills under `projects/shots/`, and the favicon,
+share card `og.png` (1200×630), twenty-two WebP stills under `projects/shots/`, and the favicon,
 touch icon and web-manifest icons in the root.
 
 ## Preview locally
@@ -73,7 +73,7 @@ Notes:
 ## The world page
 
 `/world/` is one static page with an inline SVG map and a grouped list fallback. The map is
-three bands deep and five districts wide, holding twenty-one linked buildings: Foundry coast
+three bands deep and five districts wide, holding twenty-two linked buildings: Foundry coast
 (systems) and the Scriptorium terrace (language and text) share the top band, the Arcade quarter
 (games) runs the full width of the middle, and Observatory hills (data) and Motocross valley
 (play) share the bottom. Why’s page works, the whyx message board and the J interpreter’s
@@ -121,7 +121,7 @@ The contact address appears in the About spec sheet and the contact section. Sea
 
 ## Subprojects
 
-The sibling project sites on this domain (the homepage's `#projects` section shows the first three):
+The sibling projects (the homepage's `#projects` section shows the first three):
 
 | Card | URL |
 | --- | --- |
@@ -142,13 +142,14 @@ The sibling project sites on this domain (the homepage's `#projects` section sho
 | MotoBuzz | <https://slayyyyer.github.io/motobuzz/> |
 | SAF Explorer | <https://slayyyyer.github.io/saf-explorer/> |
 | MX Track Builder | <https://slayyyyer.github.io/mx-track-builder/> |
+| MX Raw | <https://slayyyyer.github.io/mx-raw/> |
 | The Amazing Digital Circus (tadc) | <https://slayyyyer.github.io/tadc/> |
 | j.ts (J interpreter) | <https://slayyyyer.github.io/j/> |
 | Why (why-lang) | <https://slayyyyer.github.io/why-lang/> |
 | whyx (X clone built on Why) | <https://whyx-sxzp.onrender.com/> |
 
 Each is a separate repository. All but whyx are published at `https://slayyyyer.github.io/<repo>/`;
-whyx (`slayyyyer/whyx`) is a Docker image on Render, and its card and map building link there. Adding a project
+whyx (`slayyyyer/whyx`) is a Docker image on Render. Adding a project
 means adding its card to the matching group in `projects/index.html`, raising that group's filter count
 and the "All" count, and adding a row here — and to `index.html` as well if it should be one of the
 three featured cards. The groups match the five districts on the world map. The filter buttons are
